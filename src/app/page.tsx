@@ -156,7 +156,12 @@ export default function Home() {
           // Secret admin access via URL parameter (?admin or ?portal or #admin)
           const params = new URLSearchParams(window.location.search);
           if (params.has('admin') || params.has('portal') || window.location.hash === '#admin') {
-            setCurrentView('admin');
+            const adminWin = window.open('/admin', '_blank');
+            if (!adminWin || adminWin.closed || typeof adminWin.closed === 'undefined') {
+              window.location.replace('/admin');
+            } else if (window.location.hash === '#admin') {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
           }
         }
       } catch (err) {
@@ -176,13 +181,12 @@ export default function Home() {
     }
   }, [cartItems, isClientHydrated]);
 
-  // Secret Admin Access Keyboard Shortcut: Ctrl + Shift + A (or Cmd + Shift + A)
+  // Secret Admin Access Keyboard Shortcut: Ctrl + Shift + A (or Cmd + Shift + A) opens Admin in another tab
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
-        setCurrentView((prev) => (prev === 'admin' ? 'home' : 'admin'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.open('/admin', '_blank');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -504,6 +508,10 @@ export default function Home() {
   };
 
   const handleNavigate = (view: string, extra?: Record<string, any>) => {
+    if (view === 'admin') {
+      window.open('/admin', '_blank');
+      return;
+    }
     const targetView = view === 'account' ? 'home' : view;
     setCurrentView(targetView);
     if (extra?.category) {

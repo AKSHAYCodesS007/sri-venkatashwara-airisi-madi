@@ -51,7 +51,7 @@ export default function Navbar({
     const trimmed = val.trim().toLowerCase();
     if (trimmed === '#admin' || trimmed === '#portal' || trimmed === '*admin' || trimmed === '/admin') {
       onSearchChange('');
-      handleNav('admin');
+      window.open('/admin', '_blank');
       return;
     }
     onSearchChange(val);

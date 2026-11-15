@@ -13,12 +13,12 @@ interface FooterProps {
 export default function Footer({ storeInfo, onNavigate }: FooterProps) {
   const [secretClicks, setSecretClicks] = useState(0);
 
-  // Secret Easter-Egg: Clicking the copyright text 3 times opens the Admin Portal
+  // Secret Easter-Egg: Clicking the copyright text 3 times opens the Admin Portal in another tab
   const handleSecretClick = () => {
     const next = secretClicks + 1;
     if (next >= 3) {
       setSecretClicks(0);
-      onNavigate('admin');
+      window.open('/admin', '_blank');
     } else {
       setSecretClicks(next);
       setTimeout(() => setSecretClicks(0), 1800);
