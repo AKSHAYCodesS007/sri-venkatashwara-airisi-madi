@@ -19,8 +19,16 @@ export const metadata: Metadata = {
   description:
     'Sri Venkateshwara Arisi Mandy (ஸ்ரீ வெங்கடேஸ்வரா அரிசி மண்டி) - Rice Wholesale Merchant & Sri Venkateswara Modern Rice Mill. Premium aged boiled, steam, raw & idly rice in 26kg sacks direct from mill. Kundrathur Main Road, Chiikkarayapuram & Kolapakkam, Chennai.',
   icons: {
-    icon: '/favicon.png',
-    apple: '/images/logo-square.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.png', type: 'image/png', sizes: '64x64' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/images/logo-square.png' },
+    ],
   },
 };
 
@@ -37,6 +45,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${playfair.variable} ${plusJakarta.variable} overflow-x-hidden max-w-full w-full`}>
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+      </head>
       <body className="min-h-screen flex flex-col font-sans bg-[#FBF9F5] text-[#19241F] overflow-x-hidden max-w-full w-full">
         {children}
       </body>
