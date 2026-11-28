@@ -41,31 +41,31 @@ const QUESTIONS: MatchQuestion[] = [
         label: 'Hyderabadi Dum Biryani / Festive Pulao',
         description: 'Requires extra-long grain elongation, zero stickiness, and rich aroma.',
         targetCategory: 'basmati-rice',
-        preferredProductId: 'basmati-royal-1121', // Royal 1121 XXL
+        preferredProductId: 'heritage-h-classic-xxxl-basmati-rice-0010', // Heritage Classic XXXL Basmati
       },
       {
         label: 'Daily Family Meals (Sambar, Dal, Rasam, Curd)',
         description: 'Requires soft, easy-to-digest, naturally aged grains that absorb gravies well.',
-        targetCategory: 'raw-rice',
-        preferredProductId: 'kurnool-sona-masuri-aged', // Kurnool Sona Masuri
+        targetCategory: 'boiled-rice',
+        preferredProductId: 'aks-hmt-akshaya-ponni-26kg', // AKS HMT Akshaya Ponni
       },
       {
         label: 'Diabetic Nutrition / Low-GI Lifestyle',
         description: 'Requires low glycemic index, sustained energy, and mineral retention.',
-        targetCategory: 'organic-rice',
-        preferredProductId: 'organic-brown-sona-masuri', // Unpolished Brown Rice
+        targetCategory: 'steam-rice',
+        preferredProductId: 'mahalakshmi-muthyam-super-premium-rice-classic-4780', // Mahalakshmi Muthyam Super Premium Steam
       },
       {
         label: 'Heritage Sweets (Payasam, Pongal, Kheer)',
-        description: 'Requires rich short grain that releases natural starches and fragrant oils.',
+        description: 'Requires rich aromatic grains that release natural starches and sweet fragrance.',
         targetCategory: 'basmati-rice',
-        preferredProductId: 'traditional-gobindobhog', // Gobindobhog
+        preferredProductId: 'ajit-varsha-basmati-rice-red-bag-6494', // Ajit Varsha Basmati
       },
       {
         label: 'Crispy Dosa, Fluffy Idli & Fermentation Batter',
         description: 'Requires high amylose parboiled grains for crisp golden edges.',
         targetCategory: 'idly-rice',
-        preferredProductId: 'salem-gundu-idli-rice', // Salem Idli Rice
+        preferredProductId: 'orange-idly-rice-2721', // Orange Idly Rice
       },
     ],
   },
@@ -85,14 +85,14 @@ const QUESTIONS: MatchQuestion[] = [
         targetCategory: 'steam-rice',
       },
       {
-        label: 'Intensely Fragrant Petite Grains',
-        description: 'Small heirloom pearls infused with herbal aromas.',
+        label: 'Naturally Godown-Aged Traditional Rice',
+        description: 'Firm, stone-less grains with authentic aroma and high volume.',
         targetCategory: 'boiled-rice',
       },
       {
-        label: 'Wholesome Nutty Bran Layer',
-        description: 'Rich in dietary fiber and natural germ nutrients.',
-        targetCategory: 'organic-rice',
+        label: 'Cloud-Soft & Plump Fermentation Grains',
+        description: 'High in natural starch for porous, soft idlis.',
+        targetCategory: 'idly-rice',
       },
     ],
   },
@@ -114,7 +114,7 @@ const QUESTIONS: MatchQuestion[] = [
       {
         label: 'Electric Automatic Rice Cooker',
         description: 'Gentle uniform warming and automatic shutoff.',
-        targetCategory: 'raw-rice',
+        targetCategory: 'boiled-rice',
       },
     ],
   },
@@ -304,9 +304,12 @@ export default function RiceMatcher({
             <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div className="md:col-span-5">
                 <img
-                  src={matchResult.image}
+                  src={matchResult.image || '/images/products/aks-bullet.jpg'}
                   alt={matchResult.name}
-                  className="w-full aspect-square object-cover rounded-2xl border border-gray-200 shadow-md"
+                  onError={(e) => {
+                    e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                  }}
+                  className="w-full aspect-square object-contain p-2 rounded-2xl border border-gray-200 shadow-md bg-white"
                 />
               </div>
 

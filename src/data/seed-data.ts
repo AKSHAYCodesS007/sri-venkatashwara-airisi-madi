@@ -33,10 +33,10 @@ export const CATEGORIES: Category[] = [
   { id: "boiled-rice", name: "Boiled Rice", icon: "boiled", count: 0, image: "/images/products/aks-bullet.jpg", desc: "Parboiled aged grains, nutrient-rich & firm texture" },
   { id: "steam-rice", name: "Steam Rice", icon: "steam", count: 0, image: "/images/products/uk-balaji-steam-rice.jpg", desc: "Steam-cured grains, pristine white, extra fluffy & tender" },
   { id: "raw-rice", name: "Raw Rice", icon: "raw", count: 0, image: "/images/products/mrn-old-raw-rice.jpg", desc: "Pure natural raw paddy, authentic sweet taste & aroma" },
-  { id: "basmati-rice", name: "Basmati Rice", icon: "sparkles", count: 0, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80", desc: "Long grain aromatic royal grains with royal elongation" },
+  { id: "basmati-rice", name: "Basmati Rice", icon: "sparkles", count: 0, image: "/images/hero/rice-pouch-bamboo-scoop.jpg", desc: "Long grain aromatic royal grains with royal elongation" },
   { id: "idly-rice", name: "Idly Rice", icon: "idly", count: 0, image: "/images/products/orange-idly-rice.jpg", desc: "Short round grains high in starch for cloud-soft batter" },
-  { id: "broken-rice", name: "Broken Rice", icon: "broken", count: 0, image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=600&q=80", desc: "Economical short-cut broken grains for khichdi & kanji" },
-  { id: "organic-rice", name: "Organic Rice", icon: "heart-pulse", count: 0, image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=600&q=80", desc: "Certified chemical-free, low-GI brown & heritage grains" }
+  { id: "broken-rice", name: "Broken Rice", icon: "broken", count: 0, image: "/images/products/aks-bullet.jpg", desc: "Economical short-cut broken grains for khichdi & kanji" },
+  { id: "organic-rice", name: "Organic Rice", icon: "heart-pulse", count: 0, image: "/images/hero/paddy-grains-texture.jpg", desc: "Certified chemical-free, low-GI brown & heritage grains" }
 ];
 
 export const PRODUCTS: Product[] = [
@@ -501,14 +501,14 @@ export const DEFAULT_OFFER_BANNERS: OfferBanner[] = [
     id: "banner-cat-basmati",
     category: "basmati-rice",
     categoryName: "Royal Basmati (பாசுமதி அரிசி)",
-    productId: "royal-1121-xxl-basmati",
+    productId: "heritage-h-classic-xxxl-basmati-rice-0010",
     weight: "5kg & 25kg",
     badge: "👑 24MM GRAIN ELONGATION",
     headline: "Royal 1121 XXL Aromatic Basmati — Signature Biryani Masterpiece",
     subtitle: "Aged for 2 full years in Himalayan foothills. Extra-long slender grains that elongate up to 24mm without breaking. The undisputed choice for dum biryani masters.",
     discount: "ROYAL CHEF HARVEST",
-    brand: "ROYAL 1121 XXL BASMATI",
-    image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+    brand: "HERITAGE CLASSIC XXXL BASMATI",
+    image: "/images/hero/rice-pouch-bamboo-scoop.jpg",
     highlights: ["👑 24mm Grain Length", "🍛 Signature Dum Biryani", "✨ Delicate Godown Scent"]
   }
 ];

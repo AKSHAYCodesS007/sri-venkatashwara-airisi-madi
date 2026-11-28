@@ -325,8 +325,11 @@ export default function BannerManagerModal({
                 {imageUrl && (
                   <div className="mt-2 flex items-center gap-3 bg-white p-2.5 rounded-lg border border-gray-200">
                     <img
-                      src={imageUrl}
+                      src={imageUrl || '/images/products/aks-bullet.jpg'}
                       alt="Banner Preview"
+                      onError={(e) => {
+                        e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                      }}
                       className="w-16 h-12 object-cover rounded border"
                     />
                     <div className="text-xs">
@@ -387,8 +390,11 @@ export default function BannerManagerModal({
                     >
                       <div className="flex items-center gap-3">
                         <img
-                          src={b.image}
+                          src={b.image || '/images/products/aks-bullet.jpg'}
                           alt={b.headline}
+                          onError={(e) => {
+                            e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                          }}
                           className="w-20 h-14 object-cover rounded-lg border flex-shrink-0"
                         />
                         <div>

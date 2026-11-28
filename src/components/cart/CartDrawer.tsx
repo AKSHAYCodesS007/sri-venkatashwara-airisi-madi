@@ -263,9 +263,12 @@ export default function CartDrawer({
                   className="bg-white border border-gray-200 rounded-xl p-3 flex gap-3 items-center shadow-2xs"
                 >
                   <img
-                    src={item.image}
+                    src={item.image || '/images/products/aks-bullet.jpg'}
                     alt={item.name}
-                    className="w-16 h-16 object-contain rounded-lg border border-gray-100 flex-shrink-0 p-1"
+                    onError={(e) => {
+                      e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                    }}
+                    className="w-16 h-16 object-contain rounded-lg border border-gray-100 flex-shrink-0 p-1 bg-white"
                   />
                   <div className="flex-1 min-w-0">
                     <h4 className="text-xs font-bold text-gray-900 truncate uppercase">{item.name}</h4>

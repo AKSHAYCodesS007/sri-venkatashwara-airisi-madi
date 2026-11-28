@@ -366,8 +366,11 @@ export default function SpotlightCarousel({
               {/* Visual Image Column - 5 cols on mobile, 5 cols on tablet, 5-6 on desktop */}
               <div className="col-span-5 sm:col-span-5 md:col-span-5 lg:col-span-6 relative h-full min-h-[160px] xs:min-h-[180px] sm:min-h-[240px] md:min-h-auto overflow-hidden bg-black/40">
                 <img
-                  src={currentBanner.image}
+                  src={currentBanner.image || '/images/products/aks-bullet.jpg'}
                   alt={currentBanner.headline}
+                  onError={(e) => {
+                    e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                  }}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 {/* Gradient blend overlay on left of image */}

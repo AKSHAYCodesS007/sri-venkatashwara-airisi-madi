@@ -1313,8 +1313,11 @@ export default function AdminDashboard({
                       {/* Banner Image Preview */}
                       <div className="relative h-44 bg-gray-100 overflow-hidden border-b border-gray-100">
                         <img
-                          src={banner.image}
+                          src={banner.image || '/images/products/aks-bullet.jpg'}
                           alt={banner.headline}
+                          onError={(e) => {
+                            e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                          }}
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute top-2 left-2 flex items-center gap-1.5 flex-wrap">
@@ -1926,6 +1929,9 @@ export default function AdminDashboard({
                     <img
                       src={formImage}
                       alt="Product preview"
+                      onError={(e) => {
+                        e.currentTarget.src = '/images/products/aks-bullet.jpg';
+                      }}
                       className="w-16 h-14 object-cover rounded-lg border border-gray-200"
                     />
                     <div className="text-xs">
